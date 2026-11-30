@@ -5,4 +5,4 @@ app = FastAPI()
 
 @app.get("/tide/2027/11/6/")
 def day():
-    return {}
+    return {"resources": []}
