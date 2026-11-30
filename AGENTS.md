@@ -8,14 +8,21 @@ The public interface is the tide HTTP API under `/tide`. The text files under `d
 
 ## Repository
 
-- The repository has no service code, tests, specs, container, or build target.
+- The repository has no service code and no tests; it holds the dataset, the acceptance harness, and one active spec.
 - `data/tide-ensenada-2027.txt` is the only dataset; the filename carries the year and the header is in Spanish.
 - The series is continuous, one row per minute in UTC, with no duplicate timestamps.
 - It covers 2027-10-31 00:01 through 2027-12-02 00:00 UTC, which is 2027-10-30 17:01 through 2027-12-01 16:00 in America/Tijuana.
 - Heights are in meters above NBMI.
 
+## Verification
+
+- Build the production base, then the development image: `docker build -t evaristor/tide:latest .` and `docker compose --profile develop build develop`.
+- Start the development container as `tide_dev` with `docker compose --profile develop run --name tide_dev --rm --detach develop sleep infinity`.
+- Run the acceptance gate with `docker exec tide_dev make verify`, which calls `qed verify specs`.
+- The development image carries qed, pytest, and httpx on top of the production image.
+- There is no unit suite; the acceptance gate is the only automated check.
+
 ## Working
 
-- No test suite, container, or make target exists; read the file you change.
 - For a data change, check the header and that consecutive rows stay one minute apart.
 - `DESIGN.md` follows `~/.config/opencode/documentation-contract.md`; keep its status table and blocks in that format.
