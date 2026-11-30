@@ -9,7 +9,6 @@ The response is a 200 whose single resource holds a table with the datetime and
 sea_level fields and 1440 rows. The first row is 2027-11-06T00:00:00-07:00 and
 the last is 2027-11-06T23:59:00-07:00. Heights are in meters above NBMI.
 """
-skip = "Not implemented"
 [criteria.verify]
 type = "command"
 run = "pytest tests/test_acceptance_day.py::test_day_returns_1440_points"
