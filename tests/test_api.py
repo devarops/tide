@@ -10,17 +10,21 @@ def day_response():
     return client.get(DAY_PATH)
 
 
+def day_package():
+    return day_response().json()
+
+
 def test_day_route_returns_200():
     assert day_response().status_code == 200
 
 
 def test_day_response_has_resources():
-    assert "resources" in day_response().json()
+    assert "resources" in day_package()
 
 
 def test_day_response_has_one_resource():
-    assert len(day_response().json()["resources"]) == 1
+    assert len(day_package()["resources"]) == 1
 
 
 def test_day_resource_has_schema():
-    assert "schema" in day_response().json()["resources"][0]
+    assert "schema" in day_package()["resources"][0]
