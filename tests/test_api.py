@@ -20,3 +20,7 @@ def test_day_response_has_resources():
 
 def test_day_response_has_one_resource():
     assert len(day_response().json()["resources"]) == 1
+
+
+def test_day_resource_has_schema():
+    assert "schema" in day_response().json()["resources"][0]
