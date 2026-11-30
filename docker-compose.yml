@@ -1,0 +1,11 @@
+services:
+  develop:
+    profiles: ["develop"]
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    image: evaristor/tide:develop
+    command: bash
+    working_dir: /workdir
+    volumes:
+      - $PWD:/workdir
