@@ -6,16 +6,17 @@ DAY_PATH = "/tide/2027/11/6/"
 client = TestClient(app)
 
 
+def day_response():
+    return client.get(DAY_PATH)
+
+
 def test_day_route_returns_200():
-    response = client.get(DAY_PATH)
-    assert response.status_code == 200
+    assert day_response().status_code == 200
 
 
 def test_day_response_has_resources():
-    response = client.get(DAY_PATH)
-    assert "resources" in response.json()
+    assert "resources" in day_response().json()
 
 
 def test_day_response_has_one_resource():
-    response = client.get(DAY_PATH)
-    assert len(response.json()["resources"]) == 1
+    assert len(day_response().json()["resources"]) == 1
