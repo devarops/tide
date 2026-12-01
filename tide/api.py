@@ -21,7 +21,8 @@ def build_day_package():
                 },
                 "data": [
                     {"datetime": "2027-11-06T00:00:00-07:00"},
-                    *[{} for _ in range(MINUTES_PER_DAY - 1)],
+                    *[{} for _ in range(MINUTES_PER_DAY - 2)],
+                    {"datetime": "2027-11-06T23:59:00-07:00"},
                 ],
             }
         ]
