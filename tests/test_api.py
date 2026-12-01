@@ -1,3 +1,4 @@
+import pytest
 from fastapi.testclient import TestClient
 
 from tide.api import app
@@ -50,9 +51,9 @@ def test_day_schema_has_two_fields():
     assert len(day_fields()) == 2
 
 
-def test_day_first_field_is_datetime():
-    assert day_fields()[0]["name"] == "datetime"
-
-
-def test_day_second_field_is_sea_level():
-    assert day_fields()[1]["name"] == "sea_level"
+@pytest.mark.parametrize(
+    ("index", "name"),
+    [(0, "datetime"), (1, "sea_level")],
+)
+def test_day_field_name(index, name):
+    assert day_fields()[index]["name"] == name
