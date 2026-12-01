@@ -57,3 +57,7 @@ def test_day_schema_has_two_fields():
 )
 def test_day_field_name(index, name):
     assert day_fields()[index]["name"] == name
+
+
+def test_day_sea_level_field_has_unit():
+    assert day_fields()[1]["unit"] == "m"
