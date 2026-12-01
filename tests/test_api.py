@@ -69,3 +69,7 @@ def test_day_datetime_field_has_type():
 
 def test_day_datetime_field_has_format():
     assert day_fields()[0]["format"] == "%Y-%m-%dT%H:%M:%S%z"
+
+
+def test_day_sea_level_field_has_type():
+    assert day_fields()[1]["type"] == "number"
