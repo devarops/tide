@@ -43,6 +43,10 @@ def test_day_resource_has_schema():
     assert "schema" in day_resource()
 
 
+def test_day_resource_has_data():
+    assert "data" in day_resource()
+
+
 def test_day_schema_has_fields():
     assert "fields" in day_schema()
 
