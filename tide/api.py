@@ -19,7 +19,10 @@ def build_day_package():
                         {"name": "sea_level", "type": "number", "unit": "m"},
                     ]
                 },
-                "data": [{} for _ in range(MINUTES_PER_DAY)],
+                "data": [
+                    {"datetime": "2027-11-06T00:00:00-07:00"},
+                    *[{} for _ in range(MINUTES_PER_DAY - 1)],
+                ],
             }
         ]
     }
