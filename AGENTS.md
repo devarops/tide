@@ -8,10 +8,11 @@ The public interface is the tide HTTP API under `/tide`. The text files under `d
 
 ## Repository
 
-- The repository holds the dataset, the acceptance harness, the FastAPI app in `tide/api.py`, and the unit tests in `tests/`.
+- The repository holds the dataset, the criterion in `specs/day.spec.toml` with its test in `tests/test_acceptance_day.py`, the FastAPI app in `tide/api.py`, and the unit tests in `tests/`.
 - `data/tide-ensenada-2027.txt` is the only dataset; the filename carries the year and the header is in Spanish.
 - The series is continuous, one row per minute in UTC, with no duplicate timestamps.
-- It covers 2027-10-31 00:01 through 2027-12-02 00:00 UTC, which is 2027-10-30 17:01 through 2027-12-01 16:00 in America/Tijuana.
+- It covers 2027-10-30 00:01 through 2027-12-03 00:00 UTC, which is 2027-10-29 17:01 through 2027-12-02 16:00 in America/Tijuana.
+- The header dates name whole UTC days, so the first row is that day's 00:01 and the last row is 00:00 of the day after the final date.
 - Heights are in meters above NBMI.
 
 ## Verification
@@ -24,5 +25,5 @@ The public interface is the tide HTTP API under `/tide`. The text files under `d
 
 ## Working
 
-- For a data change, check the header and that consecutive rows stay one minute apart.
+- For a data change, check the header, that consecutive rows stay one minute apart, and that the row count matches the header range.
 - `DESIGN.md` follows `~/.config/opencode/documentation-contract.md`; keep its status table and blocks in that format.
