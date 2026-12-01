@@ -48,3 +48,7 @@ def test_day_schema_has_two_fields():
 
 def test_day_first_field_is_datetime():
     assert day_schema()["fields"][0]["name"] == "datetime"
+
+
+def test_day_second_field_is_sea_level():
+    assert day_schema()["fields"][1]["name"] == "sea_level"
