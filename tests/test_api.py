@@ -44,3 +44,7 @@ def test_day_schema_has_fields():
 
 def test_day_schema_has_two_fields():
     assert len(day_schema()["fields"]) == 2
+
+
+def test_day_first_field_is_datetime():
+    assert day_schema()["fields"][0]["name"] == "datetime"
