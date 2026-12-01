@@ -4,11 +4,28 @@ name = "day"
 
 [[criteria]]
 description = """
-GET /tide/2027/11/6/ returns the local day as a Frictionless Data Package.
-The response is a 200 whose single resource holds a table with the datetime and
-sea_level fields and 1440 rows. The first row is 2027-11-06T00:00:00-07:00 and
-the last is 2027-11-06T23:59:00-07:00. Heights are in meters above NBMI.
+Given: the archive holds the one-minute predictions for 2027-11-06
+When: GET /tide/2027/11/6/ is requested
+Then: the response carries status 200
+And: the body holds one resource with the datetime and sea_level fields
+And: the body holds 1440 rows
+And: the body's first row is 2027-11-06T00:00:00-07:00
+And: the body's last row is 2027-11-06T23:59:00-07:00
+And: the body's sea_level field declares the unit m
 """
 [criteria.verify]
 type = "command"
 run = "pytest tests/test_acceptance_day.py::test_day_returns_1440_points"
+
+[[criteria]]
+description = """
+Given: the archive holds the one-minute predictions for 2027-11-06
+When: GET /tide/2027/11/6/ is requested
+Then: the body's rows each carry a datetime and a sea_level
+And: the body's datetimes step one minute from 2027-11-06T00:00:00-07:00 to 2027-11-06T23:59:00-07:00
+And: the body's sea_level values are numbers
+"""
+skip = "Not implemented"
+[criteria.verify]
+type = "command"
+run = "pytest tests/test_acceptance_day.py::test_interior_rows_carry_a_timestamp_and_a_height"
