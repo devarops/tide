@@ -14,7 +14,7 @@ def build_day_package():
                             "type": "datetime",
                             "format": "%Y-%m-%dT%H:%M:%S%z",
                         },
-                        {"name": "sea_level", "unit": "m"},
+                        {"name": "sea_level", "type": "number", "unit": "m"},
                     ]
                 }
             }
