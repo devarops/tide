@@ -16,7 +16,8 @@ def build_day_package():
                         },
                         {"name": "sea_level", "type": "number", "unit": "m"},
                     ]
-                }
+                },
+                "data": [],
             }
         ]
     }
