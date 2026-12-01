@@ -22,6 +22,10 @@ def day_schema():
     return day_resource()["schema"]
 
 
+def day_fields():
+    return day_schema()["fields"]
+
+
 def test_day_route_returns_200():
     assert day_response().status_code == 200
 
@@ -43,12 +47,12 @@ def test_day_schema_has_fields():
 
 
 def test_day_schema_has_two_fields():
-    assert len(day_schema()["fields"]) == 2
+    assert len(day_fields()) == 2
 
 
 def test_day_first_field_is_datetime():
-    assert day_schema()["fields"][0]["name"] == "datetime"
+    assert day_fields()[0]["name"] == "datetime"
 
 
 def test_day_second_field_is_sea_level():
-    assert day_schema()["fields"][1]["name"] == "sea_level"
+    assert day_fields()[1]["name"] == "sea_level"
