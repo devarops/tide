@@ -61,3 +61,7 @@ def test_day_field_name(index, name):
 
 def test_day_sea_level_field_has_unit():
     assert day_fields()[1]["unit"] == "m"
+
+
+def test_day_datetime_field_has_type():
+    assert day_fields()[0]["type"] == "datetime"
