@@ -55,6 +55,10 @@ def test_day_first_row_is_midnight():
     assert day_resource()["data"][0]["datetime"] == "2027-11-06T00:00:00-07:00"
 
 
+def test_day_last_row_is_2359():
+    assert day_resource()["data"][-1]["datetime"] == "2027-11-06T23:59:00-07:00"
+
+
 def test_day_schema_has_fields():
     assert "fields" in day_schema()
 
