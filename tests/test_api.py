@@ -28,3 +28,7 @@ def test_day_response_has_one_resource():
 
 def test_day_resource_has_schema():
     assert "schema" in day_package()["resources"][0]
+
+
+def test_day_schema_has_fields():
+    assert "fields" in day_package()["resources"][0]["schema"]
