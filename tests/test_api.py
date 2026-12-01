@@ -36,3 +36,7 @@ def test_day_resource_has_schema():
 
 def test_day_schema_has_fields():
     assert "fields" in day_resource()["schema"]
+
+
+def test_day_schema_has_two_fields():
+    assert len(day_resource()["schema"]["fields"]) == 2
