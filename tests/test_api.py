@@ -14,6 +14,10 @@ def day_package():
     return day_response().json()
 
 
+def day_resource():
+    return day_package()["resources"][0]
+
+
 def test_day_route_returns_200():
     assert day_response().status_code == 200
 
@@ -27,8 +31,8 @@ def test_day_response_has_one_resource():
 
 
 def test_day_resource_has_schema():
-    assert "schema" in day_package()["resources"][0]
+    assert "schema" in day_resource()
 
 
 def test_day_schema_has_fields():
-    assert "fields" in day_package()["resources"][0]["schema"]
+    assert "fields" in day_resource()["schema"]
