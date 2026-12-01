@@ -2,6 +2,8 @@ from fastapi import FastAPI
 
 app = FastAPI()
 
+MINUTES_PER_DAY = 1440
+
 
 def build_day_package():
     return {
@@ -17,7 +19,7 @@ def build_day_package():
                         {"name": "sea_level", "type": "number", "unit": "m"},
                     ]
                 },
-                "data": [{} for _ in range(1440)],
+                "data": [{} for _ in range(MINUTES_PER_DAY)],
             }
         ]
     }
