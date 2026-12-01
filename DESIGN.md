@@ -39,7 +39,7 @@ Why: fixed lengths let a client index a day or an hour without reading timestamp
 
 ## Archive and availability
 
-The source of truth is the text files under `data/`, one per station and year. Each file carries a header with the station, coordinates, range, time zone, sampling interval, datum, and units, followed by one row per minute in UTC. The current file, `data/tide-ensenada.txt`, holds 2027.
+The source of truth is the text files under `data/`, one per station and year. Each file carries a header with the station, coordinates, range, time zone, sampling interval, datum, and units, followed by one row per minute in UTC. The current file, `data/tide-ensenada-2027.txt`, holds 2027 padded by two days at each end.
 
 At request time the service selects the file whose header covers the requested year, reads the rows, converts each instant to `America/Tijuana`, resolves the fall-back, and tests completeness. There is no build step and no database: a file that is added or extended becomes visible on the next request. There is no discovery route. A 404 states that the slice is not available now.
 
