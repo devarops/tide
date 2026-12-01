@@ -17,7 +17,7 @@ def build_day_package():
                         {"name": "sea_level", "type": "number", "unit": "m"},
                     ]
                 },
-                "data": [],
+                "data": [{} for _ in range(1440)],
             }
         ]
     }
