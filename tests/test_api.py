@@ -18,6 +18,10 @@ def day_resource():
     return day_package()["resources"][0]
 
 
+def day_schema():
+    return day_resource()["schema"]
+
+
 def test_day_route_returns_200():
     assert day_response().status_code == 200
 
@@ -35,8 +39,8 @@ def test_day_resource_has_schema():
 
 
 def test_day_schema_has_fields():
-    assert "fields" in day_resource()["schema"]
+    assert "fields" in day_schema()
 
 
 def test_day_schema_has_two_fields():
-    assert len(day_resource()["schema"]["fields"]) == 2
+    assert len(day_schema()["fields"]) == 2
