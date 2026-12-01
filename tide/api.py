@@ -3,8 +3,7 @@ from fastapi import FastAPI
 app = FastAPI()
 
 
-@app.get("/tide/2027/11/6/")
-def day():
+def day_package():
     return {
         "resources": [
             {
@@ -21,3 +20,8 @@ def day():
             }
         ]
     }
+
+
+@app.get("/tide/2027/11/6/")
+def day():
+    return day_package()
